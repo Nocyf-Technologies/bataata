@@ -6,6 +6,30 @@
       "@/*": [
         "./src/*"
       ],
+      "@/app/*": [
+        "./src/app/*"
+      ],
+      "@/screens/*": [
+        "./src/screens/*"
+      ],
+      "@/components/*": [
+        "./src/components/*"
+      ],
+      "@/hooks/*": [
+        "./src/hooks/*"
+      ],
+      "@/utils/*": [
+        "./src/utils/*"
+      ],
+      "@/constants/*": [
+        "./src/constants/*"
+      ],
+      "@/server/*": [
+        "./src/server/*"
+      ],
+      "@/theme/*": [
+        "./src/theme/*"
+      ],
       "@/assets/*": [
         "./assets/*"
       ]
