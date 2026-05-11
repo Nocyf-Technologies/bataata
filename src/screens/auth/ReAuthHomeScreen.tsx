@@ -25,7 +25,7 @@ export const ReAuthHomeScreen = () => {
     console.log("Triggering Face ID Auth...");
     // Simulate Face ID prompt
     // If successful, router.replace("/");
-    router.replace("/");
+    router.replace("/(tabs)");
   };
 
   return (

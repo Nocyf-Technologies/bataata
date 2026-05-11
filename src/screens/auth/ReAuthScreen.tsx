@@ -49,7 +49,7 @@ export const ReAuthScreen = () => {
 
   const onSubmit = (data: ReAuthFormValues) => {
     console.log("Re-auth success:", data);
-    router.replace("/");
+    router.replace("/(tabs)");
   };
 
   const handleFaceIdAuth = async () => {
@@ -62,7 +62,7 @@ export const ReAuthScreen = () => {
     } else {
       // Simulation of login
       console.log("Face ID login success");
-      router.replace("/");
+      router.replace("/(tabs)");
     }
   };
 

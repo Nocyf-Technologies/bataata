@@ -75,7 +75,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
         <TouchableOpacity
           style={styles.skipButton}
-          onPress={() => router.replace("/")}
+          onPress={() => router.replace("/(tabs)")}
         >
           <Text style={styles.skipText}>Skip to home</Text>
         </TouchableOpacity>

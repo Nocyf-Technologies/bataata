@@ -1,17 +1,17 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams } from "expo-router";
-import { Colors } from "@/theme";
 import { Button } from "@/components/ui/Button";
 import { OtpInput } from "@/components/ui/OtpInput";
+import { Colors } from "@/theme";
 import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useState } from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export const EmailVerificationScreen = () => {
   const router = useRouter();
@@ -30,7 +30,7 @@ export const EmailVerificationScreen = () => {
       if (type === "forgot_password") {
         router.push("/(auth)/reset-password");
       } else {
-        router.replace("/");
+        router.replace("/(tabs)");
       }
     }
   };
@@ -41,7 +41,10 @@ export const EmailVerificationScreen = () => {
         {/* Header */}
         <View style={styles.header}>
           {router.canGoBack() && (
-            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              style={styles.backButton}
+            >
               <Ionicons name="arrow-back" size={24} color={Colors.gray[900]} />
             </TouchableOpacity>
           )}
@@ -64,7 +67,8 @@ export const EmailVerificationScreen = () => {
 
           <TouchableOpacity style={styles.resendContainer}>
             <Text style={styles.resendText}>
-              Haven’t seen code yet? <Text style={styles.resendLink}>Send code again</Text>
+              Haven’t seen code yet?{" "}
+              <Text style={styles.resendLink}>Send code again</Text>
             </Text>
           </TouchableOpacity>
         </View>

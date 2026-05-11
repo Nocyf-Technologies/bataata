@@ -4,8 +4,8 @@ export default function OnboardingFinalStep() {
   return (
     <OnboardingScreen
       imageSource={require("../../../assets/images/onboarding/onboarding-screen-4.png")}
-      title="Ready to Start Your Journey?"
-      description="You're all set! Begin your transformation today and achieve the goals you've always dreamed of."
+      title="Every dimension of life matters"
+      description="Track goals across Spiritual, Educational, Physical, Social, Emotional, and Economic growth"
       nextRoute="/(auth)/login"
       isLastStep={true}
     />

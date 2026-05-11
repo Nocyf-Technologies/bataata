@@ -45,7 +45,7 @@ export const LoginScreen = () => {
   const onSubmit = (data: LoginFormValues) => {
     console.log("Login data:", data);
     // Handle login logic
-    router.replace("/");
+    router.replace("/(tabs)");
   };
 
   return (
