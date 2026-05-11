@@ -30,8 +30,8 @@ const signUpSchema = z
     phoneNumber: z.string().min(10, "Phone number must be at least 10 digits"),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z.string().min(6, "Please confirm your password"),
-    terms: z.literal(true, {
-      errorMap: () => ({ message: "You must accept the terms" }),
+    terms: z.boolean().refine((val) => val === true, {
+      message: "You must accept the terms",
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -60,7 +60,7 @@ export const SignUpScreen = () => {
       phoneNumber: "",
       password: "",
       confirmPassword: "",
-      terms: false as any,
+      terms: false,
     },
   });
 

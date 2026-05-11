@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 15,
-    color: Colors.gray[700],
+    color: Colors.gray[600],
   },
   switchAccountText: {
     fontWeight: "700",

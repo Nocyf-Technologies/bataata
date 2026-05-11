@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
   },
   faceIdText: {
     fontSize: 15,
-    color: Colors.gray[800],
+    color: Colors.gray[600],
   },
   footer: {
     marginTop: "auto",
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 15,
-    color: Colors.gray[700],
+    color: Colors.gray[600],
   },
   switchAccountText: {
     fontWeight: "700",

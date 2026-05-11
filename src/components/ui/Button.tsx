@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
   ViewStyle,
   TextStyle,
+  View,
 } from "react-native";
 import { Colors, Spacing } from "@/theme";
 
@@ -17,6 +18,8 @@ interface ButtonProps {
   disabled?: boolean;
   style?: ViewStyle;
   textStyle?: TextStyle;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -27,6 +30,8 @@ export const Button: React.FC<ButtonProps> = ({
   disabled = false,
   style,
   textStyle,
+  leftIcon,
+  rightIcon,
 }) => {
   const getButtonStyle = () => {
     switch (variant) {
@@ -68,7 +73,11 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <ActivityIndicator color={variant === "primary" ? Colors.white : Colors.primary} />
       ) : (
-        <Text style={[styles.baseText, getTextStyle(), textStyle]}>{title}</Text>
+        <>
+          {leftIcon && <View style={styles.leftIconContainer}>{leftIcon}</View>}
+          <Text style={[styles.baseText, getTextStyle(), textStyle]}>{title}</Text>
+          {rightIcon && <View style={styles.rightIconContainer}>{rightIcon}</View>}
+        </>
       )}
     </TouchableOpacity>
   );
@@ -116,5 +125,11 @@ const styles = StyleSheet.create({
   disabled: {
     backgroundColor: Colors.gray[100],
     opacity: 1,
+  },
+  leftIconContainer: {
+    marginRight: 8,
+  },
+  rightIconContainer: {
+    marginLeft: 8,
   },
 });

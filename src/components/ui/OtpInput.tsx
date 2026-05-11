@@ -1,5 +1,12 @@
 import React, { useRef, useState } from "react";
-import { View, TextInput, StyleSheet, Text } from "react-native";
+import {
+  View,
+  TextInput,
+  StyleSheet,
+  Text,
+  NativeSyntheticEvent,
+  TextInputKeyPressEventData,
+} from "react-native";
 import { Colors } from "@/theme";
 
 interface OtpInputProps {
@@ -8,7 +15,7 @@ interface OtpInputProps {
 }
 
 export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
-  const inputs = useRef<TextInput[]>([]);
+  const inputs = useRef<(TextInput | null)[]>([]);
 
   const handleChange = (text: string, index: number) => {
     // Handle multi-digit input (paste or autofill)
@@ -21,7 +28,7 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
       setCode(newCode);
       // Focus the last filled input or the next one
       const focusIndex = Math.min(pasteCode.length, 3);
-      inputs.current[focusIndex].focus();
+      inputs.current[focusIndex]?.focus();
       return;
     }
 
@@ -31,13 +38,16 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
 
     // Move to next input if text is entered
     if (text && index < 3) {
-      inputs.current[index + 1].focus();
+      inputs.current[index + 1]?.focus();
     }
   };
 
-  const handleKeyPress = (e: any, index: number) => {
+  const handleKeyPress = (
+    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    index: number
+  ) => {
     if (e.nativeEvent.key === "Backspace" && !code[index] && index > 0) {
-      inputs.current[index - 1].focus();
+      inputs.current[index - 1]?.focus();
     }
   };
 
@@ -46,7 +56,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
       <View style={styles.inputGroup}>
         <View style={[styles.inputBase, code[0] && styles.filled]}>
           <TextInput
-            ref={(ref) => (inputs.current[0] = ref!)}
+            ref={(ref) => {
+              inputs.current[0] = ref;
+            }}
             style={styles.input}
             maxLength={4} // Allow pasting the full code here
             keyboardType="number-pad"
@@ -59,7 +71,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
         </View>
         <View style={[styles.inputBase, code[1] && styles.filled]}>
           <TextInput
-            ref={(ref) => (inputs.current[1] = ref!)}
+            ref={(ref) => {
+              inputs.current[1] = ref;
+            }}
             style={styles.input}
             maxLength={1}
             keyboardType="number-pad"
@@ -77,7 +91,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
       <View style={styles.inputGroup}>
         <View style={[styles.inputBase, code[2] && styles.filled]}>
           <TextInput
-            ref={(ref) => (inputs.current[2] = ref!)}
+            ref={(ref) => {
+              inputs.current[2] = ref;
+            }}
             style={styles.input}
             maxLength={1}
             keyboardType="number-pad"
@@ -90,7 +106,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({ code, setCode }) => {
         </View>
         <View style={[styles.inputBase, code[3] && styles.filled]}>
           <TextInput
-            ref={(ref) => (inputs.current[3] = ref!)}
+            ref={(ref) => {
+              inputs.current[3] = ref;
+            }}
             style={styles.input}
             maxLength={1}
             keyboardType="number-pad"
